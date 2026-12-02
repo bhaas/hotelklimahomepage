@@ -265,7 +265,7 @@ export const siteContent = {
       text:
         'Für Buchungen und Rückfragen ist die Familie Haas täglich persönlich erreichbar. So bleibt der erste Kontakt genauso persönlich wie der Aufenthalt.',
       imageAlt: 'Rezeption mit offenem Kamin im Hotel Klima',
-      addressLines: ['Hotel Klima Ferienoase', 'Fam. Fritz Haas', 'Pinnisweg 53', 'A-6167 Neustift-Neder, Tirol'],
+      addressLines: ['Hotel Klima Ferienoase', 'Familie Haas', 'Pinnisweg 53', 'A-6167 Neustift-Neder, Tirol'],
       phoneLabel: '+43 (0)5226 2526',
       phoneHref: 'tel:+4352262526',
       emailLabel: 'haas@hotel-klima.com',

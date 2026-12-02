@@ -17,9 +17,9 @@ export interface LegalPage {
 
 const email = '<a href="mailto:haas@hotel-klima.com">haas@hotel-klima.com</a>';
 const phone = '<a href="tel:+4352262526">+43 (0)5226 2526</a>';
-const address = 'Hotel Klima Ferienoase<br />Inhaber: Fritz Haas<br />Pinnisweg 53<br />6167 Neustift im Stubaital (Neustift-Neder)<br />Tirol, Österreich';
-const addressEn = 'Hotel Klima Ferienoase<br />Owner: Fritz Haas<br />Pinnisweg 53<br />6167 Neustift im Stubaital (Neustift-Neder)<br />Tyrol, Austria';
-const addressIt = 'Hotel Klima Ferienoase<br />Titolare: Fritz Haas<br />Pinnisweg 53<br />6167 Neustift im Stubaital (Neustift-Neder)<br />Tirolo, Austria';
+const address = 'Hotel Klima Ferienoase<br />Inhaber: Familie Haas<br />Pinnisweg 53<br />6167 Neustift im Stubaital (Neustift-Neder)<br />Tirol, Österreich';
+const addressEn = 'Hotel Klima Ferienoase<br />Owner: Haas family<br />Pinnisweg 53<br />6167 Neustift im Stubaital (Neustift-Neder)<br />Tyrol, Austria';
+const addressIt = 'Hotel Klima Ferienoase<br />Titolare: Famiglia Haas<br />Pinnisweg 53<br />6167 Neustift im Stubaital (Neustift-Neder)<br />Tirolo, Austria';
 const ris = '<a href="https://www.ris.bka.gv.at" target="_blank" rel="noreferrer">www.ris.bka.gv.at</a>';
 const dsb = '<a href="https://www.dsb.gv.at" target="_blank" rel="noreferrer">www.dsb.gv.at</a>';
 const googlePrivacy = '<a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">policies.google.com/privacy</a>';

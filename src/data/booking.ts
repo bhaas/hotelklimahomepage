@@ -29,7 +29,7 @@ interface BookingContent {
     optional: string;
     submit: string;
     sending: string;
-    success: string;
+    success: { title: string; text: string; again: string };
     note: string;
     privacyLabel: string;
     dateError: string;
@@ -82,7 +82,11 @@ export const bookingContent: Record<Locale, BookingContent> = {
       optional: 'optional',
       submit: 'Anfrage senden',
       sending: 'Wird gesendet …',
-      success: 'Vielen Dank! Ihre Anfrage ist bei uns angekommen – wir melden uns rasch mit einem persönlichen Angebot.',
+      success: {
+        title: 'Vielen Dank! Ihre Anfrage wurde gesendet.',
+        text: 'Wir melden uns rasch mit einem persönlichen Angebot. Unsere Antwort geht an die folgende E-Mail-Adresse:',
+        again: 'Weitere Anfrage senden',
+      },
       note: 'Ihre Anfrage wird per E-Mail direkt an uns gesendet und nicht auf dieser Website gespeichert.',
       privacyLabel: 'Datenschutzerklärung',
       dateError: 'Die Abreise muss nach der Anreise liegen.',
@@ -137,7 +141,11 @@ export const bookingContent: Record<Locale, BookingContent> = {
       optional: 'optional',
       submit: 'Send enquiry',
       sending: 'Sending …',
-      success: 'Thank you! We have received your enquiry and will get back to you quickly with a personal offer.',
+      success: {
+        title: 'Thank you! Your enquiry has been sent.',
+        text: 'We will get back to you quickly with a personal offer. Our reply will go to the following email address:',
+        again: 'Send another enquiry',
+      },
       note: 'Your enquiry is sent to us directly by email and is not stored on this website.',
       privacyLabel: 'Privacy policy',
       dateError: 'Departure must be after arrival.',
@@ -192,7 +200,11 @@ export const bookingContent: Record<Locale, BookingContent> = {
       optional: 'facoltativo',
       submit: 'Invia la richiesta',
       sending: 'Invio in corso …',
-      success: 'Grazie! Abbiamo ricevuto la tua richiesta e ti risponderemo rapidamente con un’offerta personale.',
+      success: {
+        title: 'Grazie! La tua richiesta è stata inviata.',
+        text: 'Ti risponderemo rapidamente con un’offerta personale. Invieremo la risposta al seguente indirizzo e-mail:',
+        again: 'Invia un’altra richiesta',
+      },
       note: 'La tua richiesta ci viene inviata direttamente via e-mail e non viene salvata su questo sito.',
       privacyLabel: 'Informativa sulla privacy',
       dateError: 'La partenza deve essere successiva all’arrivo.',

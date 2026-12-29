@@ -576,8 +576,19 @@ const structuredData = {
                   {booking.form.note} <a href={legalPath(lang, 'privacy')}>{booking.form.privacyLabel}</a>
                 </p>
 
-                <div class="booking-send booking-send--success" data-role="success" hidden tabindex="-1" aria-live="polite">
-                  <p>{booking.form.success}</p>
+                <div class="booking-sent" data-role="success" hidden tabindex="-1" role="status">
+                  <svg viewBox="0 0 48 48" width="64" height="64" aria-hidden="true">
+                    <circle cx="24" cy="24" r="24" fill="currentColor"></circle>
+                    <path d="M14 25l7 7 14-15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                  <h3>{booking.form.success.title}</h3>
+                  <p>{booking.form.success.text}</p>
+                  <p class="booking-sent__email" data-sent="email"></p>
+                  <p>
+                    {booking.form.arrival}: <strong data-sent="arrival"></strong><br />
+                    {booking.form.departure}: <strong data-sent="departure"></strong>
+                  </p>
+                  <button type="button" class="button booking-sent__again" data-role="again">{booking.form.success.again}</button>
                 </div>
 
                 <div class="booking-send" data-role="send" hidden tabindex="-1" aria-live="polite">
@@ -668,6 +679,24 @@ const structuredData = {
     const panel = form.querySelector<HTMLElement>('[data-role="send"]');
     let sending = false;
 
+    // Scrolls the message to just below the sticky header, which is tall on phones.
+    const reveal = (element: HTMLElement) => {
+      const header = document.querySelector<HTMLElement>('.site-header');
+      const offset = header ? header.offsetHeight + (parseFloat(getComputedStyle(header).top) || 0) : 0;
+      element.hidden = false;
+      element.style.scrollMarginTop = `${offset + 20}px`;
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      element.focus({ preventScroll: true });
+    };
+
+    form.querySelector('[data-role="again"]')?.addEventListener('click', () => {
+      if (success) success.hidden = true;
+      form.classList.remove('booking-form--sent');
+      const first = form.querySelector<HTMLInputElement>('input');
+      first?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      first?.focus({ preventScroll: true });
+    });
+
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       if (sending) return;
@@ -727,11 +756,19 @@ const structuredData = {
       }
 
       if (sent) {
+        const details: Record<string, string> = {
+          email,
+          arrival: formatDate(arrival?.value ?? ''),
+          departure: formatDate(departure?.value ?? ''),
+        };
+        form.querySelectorAll<HTMLElement>('[data-sent]').forEach((element) => {
+          element.textContent = details[element.dataset.sent ?? ''] ?? '';
+        });
         form.reset();
+        if (departure) departure.min = today;
         if (success) {
-          success.hidden = false;
-          success.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          success.focus({ preventScroll: true });
+          form.classList.add('booking-form--sent');
+          reveal(success);
         }
         return;
       }
@@ -759,11 +796,7 @@ const structuredData = {
         };
       }
       if (copied) copied.hidden = true;
-      if (panel) {
-        panel.hidden = false;
-        panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        panel.focus({ preventScroll: true });
-      }
+      if (panel) reveal(panel);
     });
   });
 </script>

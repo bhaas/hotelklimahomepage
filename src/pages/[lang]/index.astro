@@ -526,43 +526,43 @@ const structuredData = {
                   </label>
                   <label class="field">
                     <span>{booking.form.phone} <small>({booking.form.optional})</small></span>
-                    <input type="tel" name={booking.form.phone} autocomplete="tel" />
+                    <input type="tel" name={booking.form.phone} data-key="phone" autocomplete="tel" />
                   </label>
                   <label class="field">
                     <span>{booking.form.arrival}</span>
-                    <input type="date" name={booking.form.arrival} data-role="arrival" required />
+                    <input type="date" name={booking.form.arrival} data-key="checkIn" data-role="arrival" required />
                   </label>
                   <label class="field">
                     <span>{booking.form.departure}</span>
-                    <input type="date" name={booking.form.departure} data-role="departure" required />
+                    <input type="date" name={booking.form.departure} data-key="checkOut" data-role="departure" required />
                   </label>
                   <label class="field">
                     <span>{booking.form.adults}</span>
-                    <input type="number" name={booking.form.adults} min="1" max="20" value="2" required />
+                    <input type="number" name={booking.form.adults} data-key="adults" min="1" max="20" value="2" required />
                   </label>
                   <label class="field">
                     <span>{booking.form.children}</span>
-                    <input type="number" name={booking.form.children} min="0" max="20" value="0" />
+                    <input type="number" name={booking.form.children} data-key="children" min="0" max="20" value="0" />
                   </label>
                   <label class="field field--wide">
                     <span>{booking.form.childAges} <small>({booking.form.optional})</small></span>
-                    <input name={booking.form.childAges} placeholder={booking.form.childAgesPlaceholder} />
+                    <input name={booking.form.childAges} data-key="childAges" placeholder={booking.form.childAgesPlaceholder} />
                   </label>
                   <label class="field">
                     <span>{booking.form.room}</span>
-                    <select name={booking.form.room}>
+                    <select name={booking.form.room} data-key="room">
                       {booking.form.rooms.map((room) => <option>{room}</option>)}
                     </select>
                   </label>
                   <label class="field">
                     <span>{booking.form.board}</span>
-                    <select name={booking.form.board}>
+                    <select name={booking.form.board} data-key="board">
                       {booking.form.boards.map((board) => <option>{board}</option>)}
                     </select>
                   </label>
                   <label class="field field--wide">
                     <span>{booking.form.message} <small>({booking.form.optional})</small></span>
-                    <textarea name={booking.form.message} rows="4"></textarea>
+                    <textarea name={booking.form.message} data-key="message" rows="4"></textarea>
                   </label>
                 </div>
 
@@ -719,6 +719,10 @@ const structuredData = {
       const to = form.dataset.email ?? '';
       const email = form.querySelector<HTMLInputElement>('input[type="email"]')?.value ?? '';
       const name = form.querySelector<HTMLInputElement>('input[autocomplete="name"]')?.value ?? '';
+      // Same values with fixed names, so HotelManager does not depend on the page language.
+      const details = Object.fromEntries(
+        [...form.querySelectorAll<HTMLInputElement>('[data-key]')].map((input) => [input.dataset.key ?? '', input.value]),
+      );
       const trap = form.querySelector<HTMLInputElement>('[data-role="trap"]')?.value ?? '';
 
       if (success) success.hidden = true;
@@ -739,6 +743,7 @@ const structuredData = {
             email,
             subject,
             fields,
+            details,
             lang: document.documentElement.lang,
             website: trap,
             elapsedMs: Date.now() - startedAt,

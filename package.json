@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
+    "@vercel/functions": "^4.0.9",
     "astro": "^7.4.0",
     "nodemailer": "^11.4.1"
   },

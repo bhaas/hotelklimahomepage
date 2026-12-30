@@ -37,7 +37,7 @@ export const legalContent: Record<
 > = {
   de: {
     backLabel: '← Zurück zur Startseite',
-    updated: 'Stand: November 2026',
+    updated: 'Stand: Dezember 2026',
     footer: { contactTitle: 'Kontakt', legalTitle: 'Rechtliches', rights: 'Alle Rechte vorbehalten.' },
     map: {
       consentText:
@@ -120,6 +120,7 @@ export const legalContent: Record<
             html: [
               'Wenn Sie uns per E-Mail, Telefon oder über das Anfrageformular kontaktieren, verarbeiten wir Ihre Angaben (z. B. Name, Kontaktdaten, Reisezeitraum, Personenanzahl), um Ihre Anfrage zu beantworten und eine Buchung abzuwickeln (Art. 6 Abs. 1 lit. b DSGVO).',
               'Beim Absenden des Anfrageformulars werden Ihre Angaben über eine Funktion unseres Hosters Vercel (Region Frankfurt) und unseren E-Mail-Anbieter A1 Telekom Austria per E-Mail an unser Postfach gesendet. Zusätzlich speichern wir sie in unserer Reservierungssoftware (Anbieter: Render Services, Inc. und Neon, Serverstandort Frankfurt), um Ihnen ein Angebot zu machen. Auf der Website selbst werden die Angaben nicht gespeichert. Sollte das Senden fehlschlagen, können Sie die Anfrage selbst per E-Mail schicken (z. B. über Gmail oder Outlook.com); dann gelten die Datenschutzbestimmungen des jeweiligen Anbieters (Google bzw. Microsoft).',
+              'Zur Vorbereitung unserer Antwort kann der Text Ihrer Anfrage ohne E-Mail-Adresse und Telefonnummer von einem KI-Dienst (Groq, Inc., USA) verarbeitet werden. Ihr Name kann dabei enthalten sein. Jede Antwort wird von uns persönlich geprüft. Die Übermittlung erfolgt auf Grundlage von Standardvertragsklauseln.',
               'Die Daten werden gelöscht, sobald sie nicht mehr benötigt werden. Buchungs- und Rechnungsdaten bewahren wir entsprechend den gesetzlichen Aufbewahrungspflichten (§ 132 BAO, 7 Jahre) auf.',
             ],
           },
@@ -150,7 +151,7 @@ export const legalContent: Record<
   },
   en: {
     backLabel: '← Back to the homepage',
-    updated: 'Last updated: November 2026',
+    updated: 'Last updated: December 2026',
     footer: { contactTitle: 'Contact', legalTitle: 'Legal', rights: 'All rights reserved.' },
     map: {
       consentText:
@@ -233,6 +234,7 @@ export const legalContent: Record<
             html: [
               'If you contact us by email, phone or the enquiry form, we process the details you provide (e.g. name, contact details, travel dates, number of guests) to answer your request and handle your booking (Art. 6(1)(b) GDPR).',
               'When you submit the enquiry form, your details are sent by email to our mailbox via a function of our host Vercel (Frankfurt region) and our email provider A1 Telekom Austria. We also store them in our reservation software (providers: Render Services, Inc. and Neon, servers located in Frankfurt) to prepare an offer for you. The details are not stored on the website itself. If sending fails, you can email the enquiry yourself (e.g. via Gmail or Outlook.com); in that case the privacy policy of that provider (Google or Microsoft) applies.',
+              'To prepare our reply, the text of your enquiry may be processed by an AI service (Groq, Inc., USA) without your email address and phone number. It may contain your name. We personally check every reply. The transfer is based on standard contractual clauses.',
               'The data is deleted once it is no longer needed. Booking and invoice data is kept for the statutory retention period (§ 132 Austrian Federal Fiscal Code, 7 years).',
             ],
           },
@@ -263,7 +265,7 @@ export const legalContent: Record<
   },
   it: {
     backLabel: '← Torna alla homepage',
-    updated: 'Aggiornamento: novembre 2026',
+    updated: 'Aggiornamento: dicembre 2026',
     footer: { contactTitle: 'Contatti', legalTitle: 'Note legali', rights: 'Tutti i diritti riservati.' },
     map: {
       consentText:
@@ -346,6 +348,7 @@ export const legalContent: Record<
             html: [
               'Se ci contatti via e-mail, telefono o tramite il modulo di richiesta, trattiamo i dati che ci fornisci (ad es. nome, recapiti, periodo del soggiorno, numero di persone) per rispondere alla tua richiesta e gestire la prenotazione (art. 6, par. 1, lett. b GDPR).',
               'Quando invii il modulo di richiesta, i tuoi dati vengono inviati via e-mail alla nostra casella di posta tramite una funzione del nostro hosting Vercel (regione Francoforte) e il nostro fornitore di posta A1 Telekom Austria. Inoltre li salviamo nel nostro software di prenotazione (fornitori: Render Services, Inc. e Neon, server a Francoforte) per prepararti un’offerta. I dati non vengono salvati sul sito stesso. Se l’invio non riesce, puoi inviarci la richiesta tu stesso via e-mail (ad es. con Gmail o Outlook.com); in tal caso si applica l’informativa privacy del rispettivo fornitore (Google o Microsoft).',
+              'Per preparare la nostra risposta, il testo della tua richiesta può essere trattato da un servizio di intelligenza artificiale (Groq, Inc., USA) senza indirizzo e-mail e numero di telefono. Può contenere il tuo nome. Controlliamo personalmente ogni risposta. Il trasferimento avviene sulla base di clausole contrattuali standard.',
               'I dati vengono cancellati quando non sono più necessari. I dati di prenotazione e fatturazione sono conservati per il periodo previsto dalla legge (§ 132 BAO, 7 anni).',
             ],
           },
